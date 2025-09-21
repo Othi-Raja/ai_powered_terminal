@@ -67,6 +67,7 @@ class TerminalCore:
         except Exception as e:
             return f"Error: {str(e)}"
     
+
     def execute_system_command(self, command, args):
         """Execute system commands using subprocess"""
         try:
@@ -96,32 +97,7 @@ class TerminalCore:
     
     # Built-in Commands Implementation
     # Set your API key here
-API_KEY = os.getenv('GEMINI_API_KEY')
-API_URL = "https://generativelanguage.googleapis.com/v1beta2/models/gemini-2.5-flash:generateContent"
-def api_nl_to_command():
-    data = request.get_json()
-    nl = data.get('nl', '').strip()
-    if not nl:
-        return jsonify({'error': 'No natural language input provided'}), 400
-
-    headers = {
-        'Authorization': f'Bearer {API_KEY}',
-        'Content-Type': 'application/json',
-    }
-
-    payload = {
-        'prompt': {
-            'text': nl
-        }
-    }
-
-    response = requests.post(API_URL, headers=headers, json=payload)
-    if response.status_code == 200:
-        ai_response = response.json()
-        return jsonify({'commands': ai_response.get('content', '').splitlines()})
-    else:
-        return jsonify({'error': response.json()}), response.status_code
-
+ 
     def cmd_cd(self, args):
         """Change directory"""
         if not args:
